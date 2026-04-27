@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>YahyeX Games</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: #0f172a;
+      color: white;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 20px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 15px;
+      padding: 20px;
+    }
+
+    .game {
+      background: #1e293b;
+      padding: 10px;
+      cursor: pointer;
+      border-radius: 10px;
+      transition: 0.2s;
+    }
+
+    .game:hover {
+      background: #38bdf8;
+      color: black;
+    }
+
+    iframe {
+      width: 100%;
+      height: 500px;
+      border: none;
+    }
+
+    #player {
+      display: none;
+    }
+
+    button {
+      margin: 10px;
+      padding: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🎮 YahyeX Games</h1>
+
+<div id="menu" class="grid">
+  <div class="game" onclick="openGame('snake.html')">Snake</div>
+  <div class="game" onclick="openGame('flappy.html')">Flappy Bird</div>
+  <div class="game" onclick="openGame('pong.html')">Pong</div>
+</div>
+
+<div id="player">
+  <button onclick="goBack()">⬅ Back</button>
+  <iframe id="frame"></iframe>
+</div>
+
+<script>
+function openGame(file){
+  document.getElementById("menu").style.display="none";
+  document.getElementById("player").style.display="block";
+  document.getElementById("frame").src = file;
+}
+
+function goBack(){
+  document.getElementById("menu").style.display="grid";
+  document.getElementById("player").style.display="none";
+  document.getElementById("frame").src = "";
+}
+</script>
+
+</body>
+</html>
